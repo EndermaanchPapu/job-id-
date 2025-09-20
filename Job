@@ -1,14 +1,13 @@
 -- Servicios
 local Players = game:GetService("Players")
 local TeleportService = game:GetService("TeleportService")
-local RunService = game:GetService("RunService")
 
 local player = Players.LocalPlayer
 
 -- Crear GUI
 local ScreenGui = Instance.new("ScreenGui")
 ScreenGui.Name = "DeltaJobJoiner"
-ScreenGui.Parent = player:WaitForChild("PlayerGui") -- Se asegura de que sea visible
+ScreenGui.Parent = player:WaitForChild("PlayerGui")
 
 -- Frame principal
 local Frame = Instance.new("Frame")
@@ -46,10 +45,10 @@ JoinButton.Parent = Frame
 
 -- Función para unirse al Job
 JoinButton.MouseButton1Click:Connect(function()
-    local jobId = tonumber(JobInput.Text)
-    if jobId then
+    local jobId = JobInput.Text
+    if jobId ~= "" then
         local placeId = game.PlaceId
-        TeleportService:TeleportToPlaceInstance(placeId, tostring(jobId), player)
+        TeleportService:TeleportToPlaceInstance(placeId, jobId, player)
     else
         JobInput.Text = ""
         JobInput.PlaceholderText = "ID inválido"
