@@ -1,0 +1,57 @@
+-- Servicios
+local Players = game:GetService("Players")
+local TeleportService = game:GetService("TeleportService")
+local RunService = game:GetService("RunService")
+
+local player = Players.LocalPlayer
+
+-- Crear GUI
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "DeltaJobJoiner"
+ScreenGui.Parent = player:WaitForChild("PlayerGui") -- Se asegura de que sea visible
+
+-- Frame principal
+local Frame = Instance.new("Frame")
+Frame.Size = UDim2.new(0, 220, 0, 120)
+Frame.Position = UDim2.new(0.5, -110, 0.5, -60)
+Frame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+Frame.BorderSizePixel = 0
+Frame.Active = true
+Frame.Draggable = true
+Frame.Parent = ScreenGui
+
+-- TextBox para Job ID
+local JobInput = Instance.new("TextBox")
+JobInput.Size = UDim2.new(0, 200, 0, 40)
+JobInput.Position = UDim2.new(0, 10, 0, 20)
+JobInput.PlaceholderText = "Ingresa Job ID"
+JobInput.Text = ""
+JobInput.TextColor3 = Color3.fromRGB(255, 255, 255)
+JobInput.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+JobInput.ClearTextOnFocus = false
+JobInput.Font = Enum.Font.SourceSans
+JobInput.TextSize = 18
+JobInput.Parent = Frame
+
+-- Botón para unirse
+local JoinButton = Instance.new("TextButton")
+JoinButton.Size = UDim2.new(0, 200, 0, 40)
+JoinButton.Position = UDim2.new(0, 10, 0, 70)
+JoinButton.BackgroundColor3 = Color3.fromRGB(70, 70, 70)
+JoinButton.Text = "Ir al servidor"
+JoinButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+JoinButton.Font = Enum.Font.SourceSansBold
+JoinButton.TextSize = 18
+JoinButton.Parent = Frame
+
+-- Función para unirse al Job
+JoinButton.MouseButton1Click:Connect(function()
+    local jobId = tonumber(JobInput.Text)
+    if jobId then
+        local placeId = game.PlaceId
+        TeleportService:TeleportToPlaceInstance(placeId, tostring(jobId), player)
+    else
+        JobInput.Text = ""
+        JobInput.PlaceholderText = "ID inválido"
+    end
+end)
